@@ -47,13 +47,29 @@ describe('GET /api/v1/add', () => {
 // TODO: Write tests for the subtract endpoint
 // ============================================================
 describe('GET /api/v1/subtract', () => {
-  it.todo('should return the difference of two numbers');
+  it('should return the difference of two numbers', async () => {
+    const res = await request.get('/api/v1/subtract').query({ a: '5', b: '5' });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: 0 });
+  });
 
-  it.todo('should handle negative numbers');
+  it('should handle negative numbers', async () => {
+    const res = await request.get('/api/v1/subtract').query({ a: '-5', b: '-5' });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: 0 });
+  });
 
-  it.todo('should return 400 if operands are missing');
+  it('should return 400 if operands are missing', async () => {
+    const res = await request.get('/api/v1/subtract').query({ a: '10' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Operand(s) Missing' });
+  });
 
-  it.todo('should return 400 if operands are not numbers');
+  it('should return 400 if operands are not numbers', async () => {
+=    const res = await request.get('/api/v1/subtract').query({ a: '5', b: 'simpson' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
 });
 
 // ============================================================
