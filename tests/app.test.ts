@@ -76,13 +76,29 @@ describe('GET /api/v1/subtract', () => {
 // TODO: Write tests for the multiply endpoint
 // ============================================================
 describe('GET /api/v1/multiply', () => {
-  it.todo('should return the product of two numbers');
+  it('should return the product of two numbers', async () => {
+    const res = await request.get('/api/v1/multiply').query({ a: '6', b: '7' });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: 42 });
+  });
 
-  it.todo('should handle negative numbers');
+  it('should handle negative numbers', async () => {
+    const res = await request.get('/api/v1/multiply').query({ a: '-5', b: '-5' });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: 25 });
+  });
 
-  it.todo('should return 400 if operands are missing');
+  it('should return 400 if operands are missing', async () => {
+    const res = await request.get('/api/v1/multiply').query({ b: '3' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Operand(s) Missing' });
+  });
 
-  it.todo('should return 400 if operands are not numbers');
+  it('should return 400 if operands are not numbers', async () => {
+    const res = await request.get('/api/v1/multiply').query({ a: 'Monkey D. Roger', b: '3' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
 });
 
 // ============================================================
