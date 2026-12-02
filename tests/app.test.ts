@@ -33,7 +33,7 @@ describe('GET /api/v1/add', () => {
   it('should return 400 if operands are missing', async () => {
     const res = await request.get('/api/v1/add').query({ a: '5' });
     expect(res.statusCode).toEqual(400);
-    expect(res.body).toEqual({ error: ' Operand(s) missing' });
+    expect(res.body).toEqual({ error: 'Invalid operands' });
   });
 
   it('should return 400 if operands are not numbers', async () => {
@@ -62,7 +62,7 @@ describe('GET /api/v1/subtract', () => {
   it('should return 400 if operands are missing', async () => {
     const res = await request.get('/api/v1/subtract').query({ a: '10' });
     expect(res.statusCode).toEqual(400);
-    expect(res.body).toEqual({ error: 'Operand(s) Missing' });
+    expect(res.body).toEqual({ error: 'Invalid operands' });
   });
 
   it('should return 400 if operands are not numbers', async () => {
@@ -91,7 +91,7 @@ describe('GET /api/v1/multiply', () => {
   it('should return 400 if operands are missing', async () => {
     const res = await request.get('/api/v1/multiply').query({ b: '3' });
     expect(res.statusCode).toEqual(400);
-    expect(res.body).toEqual({ error: 'Operand(s) Missing' });
+    expect(res.body).toEqual({ error: 'Invalid operands' });
   });
 
   it('should return 400 if operands are not numbers', async () => {
@@ -120,7 +120,7 @@ describe('GET /api/v1/divide', () => {
   it('should return 400 if operands are missing', async () => {
     const res = await request.get('/api/v1/divide').query({ a: '5' });
     expect(res.statusCode).toEqual(400);
-    expect(res.body).toEqual({ error: 'Operand(s) Missing' });
+    expect(res.body).toEqual({ error: 'Invalid operands' });
   });
 
   it('should return 400 if operands are not numbers', async () => {
