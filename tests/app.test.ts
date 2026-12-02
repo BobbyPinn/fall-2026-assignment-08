@@ -66,7 +66,7 @@ describe('GET /api/v1/subtract', () => {
   });
 
   it('should return 400 if operands are not numbers', async () => {
-=    const res = await request.get('/api/v1/subtract').query({ a: '5', b: 'simpson' });
+    const res = await request.get('/api/v1/subtract').query({ a: '5', b: 'simpson' });
     expect(res.statusCode).toEqual(400);
     expect(res.body).toEqual({ error: 'Invalid operands' });
   });
